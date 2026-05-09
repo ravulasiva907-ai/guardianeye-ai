@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Criminal Database</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/database.css') }}">
+
+</head>
+
+<body>
+
+<div class="page-container">
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <div>
+
+            <h2 class="logo-text">
+
+                GuardianEye AI
+
+            </h2>
+
+            <ul class="sidebar-menu">
+
+                <a href="/dashboard">
+                    <li>Dashboard</li>
+                </a>
+
+                <a href="/dashboard">
+                    <li>Live Detection</li>
+                </a>
+
+                <a href="/dashboard">
+                    <li>Upload Scan</li>
+                </a>
+
+                <a href="/criminals">
+                    <li class="active">
+                        Criminal Database
+                    </li>
+                </a>
+
+                <a href="/authorized">
+                    <li>Authorized Users</li>
+                </a>
+
+                <a href="/logs">
+                    <li>Detection Logs</li>
+                </a>
+
+                <a href="/threat">
+                    <li>Threat Analysis</li>
+                </a>
+
+                <a href="/settings">
+                    <li>Settings</li>
+                </a>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="main-content">
+
+        <div class="top-bar">
+
+            <div>
+
+                <h1>
+
+                    Criminal Intelligence Database
+
+                </h1>
+
+                <p>
+
+                    AI Registered Criminal Records
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- GRID -->
+
+        <div class="database-grid">
+
+            {% for criminal in criminals %}
+
+            <div class="person-card">
+
+                <div class="person-image">
+
+                    <img src="/static/images/profile.png">
+
+                </div>
+
+                <div class="person-info">
+
+                    <h2>
+
+                        {{ criminal }}
+
+                    </h2>
+
+                    <p>
+
+                        Status :
+                        <span class="danger">
+
+                            WANTED
+
+                        </span>
+
+                    </p>
+
+                    <p>
+
+                        Threat :
+                        <span class="danger">
+
+                            HIGH
+
+                        </span>
+
+                    </p>
+
+                    <p>
+
+                        AI Monitoring Enabled
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

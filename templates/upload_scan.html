@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Upload Scan</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/database.css') }}">
+
+</head>
+
+<body>
+
+<div class="page-container">
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <div>
+
+            <h2 class="logo-text">
+
+                GuardianEye AI
+
+            </h2>
+
+            <ul class="sidebar-menu">
+
+                <a href="/dashboard"><li>Dashboard</li></a>
+
+                <a href="/dashboard"><li>Live Detection</li></a>
+
+                <a href="/upload_scan_page">
+                    <li class="active">
+                        Upload Scan
+                    </li>
+                </a>
+
+                <a href="/criminals"><li>Criminal Database</li></a>
+
+                <a href="/authorized"><li>Authorized Users</li></a>
+
+                <a href="/logs"><li>Detection Logs</li></a>
+
+                <a href="/threat"><li>Threat Analysis</li></a>
+
+                <a href="/settings"><li>Settings</li></a>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="main-content">
+
+        <div class="top-bar">
+
+            <h1>
+
+                Upload AI Face Scan
+
+            </h1>
+
+            <p>
+
+                Upload suspicious person image for AI analysis
+
+            </p>
+
+        </div>
+
+        <div class="person-card">
+
+            <form action="/upload_scan"
+                  method="POST"
+                  enctype="multipart/form-data">
+
+                <input type="file"
+                       name="file"
+                       required>
+
+                <br><br>
+
+                <button class="upload-btn"
+                        type="submit">
+
+                    Upload And Analyze
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

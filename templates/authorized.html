@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Authorized Users</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/database.css') }}">
+
+</head>
+
+<body>
+
+<div class="page-container">
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <div>
+
+            <h2 class="logo-text">
+
+                GuardianEye AI
+
+            </h2>
+
+            <ul class="sidebar-menu">
+
+                <a href="/dashboard">
+                    <li>Dashboard</li>
+                </a>
+
+                <a href="/dashboard">
+                    <li>Live Detection</li>
+                </a>
+
+                <a href="/dashboard">
+                    <li>Upload Scan</li>
+                </a>
+
+                <a href="/criminals">
+                    <li>Criminal Database</li>
+                </a>
+
+                <a href="/authorized">
+                    <li class="active">
+                        Authorized Users
+                    </li>
+                </a>
+
+                <a href="/logs">
+                    <li>Detection Logs</li>
+                </a>
+
+                <a href="/threat">
+                    <li>Threat Analysis</li>
+                </a>
+
+                <a href="/settings">
+                    <li>Settings</li>
+                </a>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="main-content">
+
+        <div class="top-bar">
+
+            <div>
+
+                <h1>
+
+                    Authorized Users
+
+                </h1>
+
+                <p>
+
+                    Verified Safe Personnel Database
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- GRID -->
+
+        <div class="database-grid">
+
+            {% for user in users %}
+
+            <div class="person-card">
+
+                <div class="person-image">
+
+                    <img src="/static/images/profile.png">
+
+                </div>
+
+                <div class="person-info">
+
+                    <h2>
+
+                        {{ user }}
+
+                    </h2>
+
+                    <p>
+
+                        Status :
+                        <span class="safe">
+
+                            VERIFIED
+
+                        </span>
+
+                    </p>
+
+                    <p>
+
+                        Threat :
+                        <span class="safe">
+
+                            SAFE
+
+                        </span>
+
+                    </p>
+
+                    <p>
+
+                        Authorized Access Granted
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

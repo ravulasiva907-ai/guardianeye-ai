@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Threat Analysis</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/database.css') }}">
+
+</head>
+
+<body>
+
+<div class="page-container">
+
+    <!-- SIDEBAR -->
+
+    <div class="sidebar">
+
+        <div>
+
+            <h2 class="logo-text">
+
+                GuardianEye AI
+
+            </h2>
+
+            <ul class="sidebar-menu">
+
+                <a href="/dashboard"><li>Dashboard</li></a>
+
+                <a href="/dashboard"><li>Live Detection</li></a>
+
+                <a href="/upload_scan_page"><li>Upload Scan</li></a>
+
+                <a href="/criminals"><li>Criminal Database</li></a>
+
+                <a href="/authorized"><li>Authorized Users</li></a>
+
+                <a href="/logs"><li>Detection Logs</li></a>
+
+                <a href="/threat">
+                    <li class="active">
+                        Threat Analysis
+                    </li>
+                </a>
+
+                <a href="/settings"><li>Settings</li></a>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- MAIN -->
+
+    <div class="main-content">
+
+        <div class="top-bar">
+
+            <h1>
+
+                AI Threat Analysis
+
+            </h1>
+
+            <p>
+
+                Real-Time Threat Intelligence Monitoring
+
+            </p>
+
+        </div>
+
+        <div class="database-grid">
+
+            <div class="person-card">
+
+                <h2>
+
+                    Current Threat Level
+
+                </h2>
+
+                <br>
+
+                <p class="danger">
+
+                    MEDIUM RISK
+
+                </p>
+
+            </div>
+
+            <div class="person-card">
+
+                <h2>
+
+                    AI Detection Status
+
+                </h2>
+
+                <br>
+
+                <p class="safe">
+
+                    ACTIVE
+
+                </p>
+
+            </div>
+
+            <div class="person-card">
+
+                <h2>
+
+                    Recognition Engine
+
+                </h2>
+
+                <br>
+
+                <p class="safe">
+
+                    RUNNING
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>GuardianEye AI Settings</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/database.css') }}">
+
+</head>
+
+<body>
+
+<div class="page-container">
+
+    <!-- ===================================================== -->
+    <!-- SIDEBAR -->
+    <!-- ===================================================== -->
+
+    <div class="sidebar">
+
+        <div>
+
+            <h2 class="logo-text">
+
+                GuardianEye AI
+
+            </h2>
+
+            <ul class="sidebar-menu">
+
+                <a href="/dashboard">
+                    <li>Dashboard</li>
+                </a>
+
+                <a href="/dashboard">
+                    <li>Live Detection</li>
+                </a>
+
+                <a href="/upload_scan_page">
+                    <li>Upload Scan</li>
+                </a>
+
+                <a href="/criminals">
+                    <li>Criminal Database</li>
+                </a>
+
+                <a href="/authorized">
+                    <li>Authorized Users</li>
+                </a>
+
+                <a href="/logs">
+                    <li>Detection Logs</li>
+                </a>
+
+                <a href="/threat">
+                    <li>Threat Analysis</li>
+                </a>
+
+                <a href="/settings">
+                    <li class="active">
+                        Settings
+                    </li>
+                </a>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- MAIN CONTENT -->
+    <!-- ===================================================== -->
+
+    <div class="main-content">
+
+        <!-- TOP -->
+
+        <div class="top-bar">
+
+            <div>
+
+                <h1>
+
+                    AI Surveillance Settings
+
+                </h1>
+
+                <p>
+
+                    Configure GuardianEye AI Security Platform
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- SETTINGS GRID -->
+
+        <div class="database-grid">
+
+            <!-- CARD -->
+
+            <div class="person-card">
+
+                <h2>
+
+                    Camera Settings
+
+                </h2>
+
+                <br>
+
+                <p>
+
+                    Live Camera :
+                    <span class="safe">
+
+                        ENABLED
+
+                    </span>
+
+                </p>
+
+                <p>
+
+                    AI Face Detection :
+                    <span class="safe">
+
+                        ACTIVE
+
+                    </span>
+
+                </p>
+
+                <p>
+
+                    Real-Time Tracking :
+                    <span class="safe">
+
+                        ON
+
+                    </span>
+
+                </p>
+
+            </div>
+
+            <!-- CARD -->
+
+            <div class="person-card">
+
+                <h2>
+
+                    Security Settings
+
+                </h2>
+
+                <br>
+
+                <p>
+
+                    Criminal Alerts :
+                    <span class="danger">
+
+                        HIGH PRIORITY
+
+                    </span>
+
+                </p>
+
+                <p>
+
+                    Threat Monitoring :
+                    <span class="safe">
+
+                        ENABLED
+
+                    </span>
+
+                </p>
+
+                <p>
+
+                    AI Protection :
+                    <span class="safe">
+
+                        ACTIVE
+
+                    </span>
+
+                </p>
+
+            </div>
+
+            <!-- CARD -->
+
+            <div class="person-card">
+
+                <h2>
+
+                    Database Settings
+
+                </h2>
+
+                <br>
+
+                <p>
+
+                    Criminal Database :
+                    <span class="safe">
+
+                        CONNECTED
+
+                    </span>
+
+                </p>
+
+                <p>
+
+                    Authorized Users :
+                    <span class="safe">
+
+                        VERIFIED
+
+                    </span>
+
+                </p>
+
+                <p>
+
+                    AI Recognition Engine :
+                    <span class="safe">
+
+                        RUNNING
+
+                    </span>
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- EXTRA SETTINGS -->
+
+        <div class="database-grid"
+             style="margin-top:30px;">
+
+            <!-- CARD -->
+
+            <div class="person-card">
+
+                <h2>
+
+                    Notification System
+
+                </h2>
+
+                <br>
+
+                <p>
+
+                    Email Alerts :
+                    <span class="safe">
+
+                        ENABLED
+
+                    </span>
+
+                </p>
+
+                <p>
+
+                    Threat Logs :
+                    <span class="safe">
+
+                        ACTIVE
+
+                    </span>
+
+                </p>
+
+                <p>
+
+                    Emergency Alert :
+                    <span class="danger">
+
+                        HIGH SECURITY
+
+                    </span>
+
+                </p>
+
+            </div>
+
+            <!-- CARD -->
+
+            <div class="person-card">
+
+                <h2>
+
+                    AI Performance
+
+                </h2>
+
+                <br>
+
+                <p>
+
+                    Recognition Accuracy :
+                    <span class="safe">
+
+                        98%
+
+                    </span>
+
+                </p>
+
+                <p>
+
+                    Detection Speed :
+                    <span class="safe">
+
+                        FAST
+
+                    </span>
+
+                </p>
+
+                <p>
+
+                    AI Engine :
+                    <span class="safe">
+
+                        OPTIMIZED
+
+                    </span>
+
+                </p>
+
+            </div>
+
+            <!-- CARD -->
+
+            <div class="person-card">
+
+                <h2>
+
+                    System Status
+
+                </h2>
+
+                <br>
+
+                <p>
+
+                    GuardianEye AI :
+                    <span class="safe">
+
+                        ONLINE
+
+                    </span>
+
+                </p>
+
+                <p>
+
+                    Surveillance Mode :
+                    <span class="safe">
+
+                        ACTIVE
+
+                    </span>
+
+                </p>
+
+                <p>
+
+                    Security Shield :
+                    <span class="safe">
+
+                        ENABLED
+
+                    </span>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

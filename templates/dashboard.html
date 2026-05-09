@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>GuardianEye AI Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <!-- ===================================================== -->
+    <!-- SIDEBAR -->
+    <!-- ===================================================== -->
+
+    <div class="sidebar">
+
+        <div>
+
+            <h2 class="logo-text">
+
+                GuardianEye AI
+
+            </h2>
+
+            <ul class="sidebar-menu">
+
+                <a href="/dashboard">
+                    <li class="active">
+                        Dashboard
+                    </li>
+                </a>
+
+                <a href="/dashboard">
+                    <li>
+                        Live Detection
+                    </li>
+                </a>
+
+                <a href="/upload_scan_page">
+                    <li>
+                        Upload Scan
+                    </li>
+                </a>
+
+                <a href="/criminals">
+                    <li>
+                        Criminal Database
+                    </li>
+                </a>
+
+                <a href="/authorized">
+                    <li>
+                        Authorized Users
+                    </li>
+                </a>
+
+                <a href="/logs">
+                    <li>
+                        Detection Logs
+                    </li>
+                </a>
+
+                <a href="/threat">
+                    <li>
+                        Threat Analysis
+                    </li>
+                </a>
+
+                <a href="/settings">
+                    <li>
+                        Settings
+                    </li>
+                </a>
+
+            </ul>
+
+        </div>
+
+        <!-- SYSTEM STATUS -->
+
+        <div class="system-status-box">
+
+            <div class="online-dot"></div>
+
+            <h3>
+
+                AI SYSTEM ONLINE
+
+            </h3>
+
+            <p>
+
+                Real-Time Monitoring Active
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- MAIN CONTENT -->
+    <!-- ===================================================== -->
+
+    <div class="main-content">
+
+        <!-- ================================================= -->
+        <!-- TOP BAR -->
+        <!-- ================================================= -->
+
+        <div class="top-bar">
+
+            <div>
+
+                <h1>
+
+                    AI Criminal Intelligence Dashboard
+
+                </h1>
+
+                <p>
+
+                    Real-Time Smart Surveillance Monitoring
+
+                </p>
+
+            </div>
+
+            <a href="/logout">
+
+                <button class="logout-btn">
+
+                    Logout
+
+                </button>
+
+            </a>
+
+        </div>
+
+        <!-- ================================================= -->
+        <!-- ANALYTICS -->
+        <!-- ================================================= -->
+
+        <div class="analytics-grid">
+
+            <div class="analytics-card">
+
+                <h2>
+
+                    120
+
+                </h2>
+
+                <p>
+
+                    Total Criminals
+
+                </p>
+
+            </div>
+
+            <div class="analytics-card">
+
+                <h2>
+
+                    10
+
+                </h2>
+
+                <p>
+
+                    Authorized Users
+
+                </p>
+
+            </div>
+
+            <div class="analytics-card">
+
+                <h2>
+
+                    04
+
+                </h2>
+
+                <p>
+
+                    Threat Alerts
+
+                </p>
+
+            </div>
+
+            <div class="analytics-card">
+
+                <h2>
+
+                    98%
+
+                </h2>
+
+                <p>
+
+                    AI Accuracy
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- ================================================= -->
+        <!-- MAIN GRID -->
+        <!-- ================================================= -->
+
+        <div class="main-grid">
+
+            <!-- ============================================= -->
+            <!-- CAMERA SECTION -->
+            <!-- ============================================= -->
+
+            <div class="camera-section">
+
+                <div class="section-title">
+
+                    Live Surveillance Feed
+
+                </div>
+
+                <!-- CAMERA -->
+
+                <div class="camera-box">
+
+                    <img src="{{ url_for('video_feed') }}"
+                         id="video-feed">
+
+                </div>
+
+                <!-- CAMERA CONTROLS -->
+
+                <div class="camera-controls">
+
+                    <a href="/start_camera">
+
+                        <button class="start-btn">
+
+                            Start Live Camera
+
+                        </button>
+
+                    </a>
+
+                    <a href="/stop_camera">
+
+                        <button class="stop-btn">
+
+                            Stop Camera
+
+                        </button>
+
+                    </a>
+
+                    <a href="/detect_face">
+
+                        <button class="detect-btn">
+
+                            Detect Face
+
+                        </button>
+
+                    </a>
+
+                </div>
+
+                <!-- UPLOAD SECTION -->
+
+                <div class="upload-section">
+
+                    <<!-- ===================================================== -->
+<!-- AI ALERT PANEL -->
+<!-- ===================================================== -->
+
+<div class="live-alert-panel">
+
+    <div class="alert-header">
+
+        ⚠ LIVE SECURITY ALERT CENTER
+
+    </div>
+
+    <div class="alert-grid">
+
+        <div class="alert-box danger-box">
+
+            <div class="alert-title">
+                HIGH RISK
+            </div>
+
+            <div class="alert-value">
+                {{ detected_status }}
+            </div>
+
+        </div>
+
+        <div class="alert-box warning-box">
+
+            <div class="alert-title">
+                THREAT LEVEL
+            </div>
+
+            <div class="alert-value">
+                {{ detected_threat }}
+            </div>
+
+        </div>
+
+        <div class="alert-box safe-box">
+
+            <div class="alert-title">
+                AI CONFIDENCE
+            </div>
+
+            <div class="alert-value">
+                {{ detected_confidence }}
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="alert-message-box">
+
+        <span class="blink-dot"></span>
+
+        {{ detected_message }}
+
+    </div>
+
+</div>
+
+                </div>
+
+            </div>
+
+            <!-- ============================================= -->
+            <!-- RIGHT PANEL -->
+            <!-- ============================================= -->
+
+            <div class="right-panel">
+
+                <!-- PROFILE SECTION -->
+
+                <div class="profile-section">
+
+                    <div class="section-title">
+
+                        AI Detection Intelligence
+
+                    </div>
+
+                    <!-- PROFILE IMAGE -->
+
+                    <div class="profile-image-box">
+
+                        <img src="{{ profile_image }}"
+                             alt="Profile">
+
+                    </div>
+
+                    <!-- STATUS -->
+
+                    <div class="status-banner">
+
+                        {{ detected_status }}
+
+                    </div>
+
+                    <!-- PROFILE DETAILS -->
+
+                    <div class="profile-card">
+
+                        <div class="detail-row">
+
+                            <span>
+
+                                Name
+
+                            </span>
+
+                            <span class="highlight-text">
+
+                                {{ detected_name }}
+
+                            </span>
+
+                        </div>
+
+                        <div class="detail-row">
+
+                            <span>
+
+                                Status
+
+                            </span>
+
+                            <span class="highlight-text">
+
+                                {{ detected_status }}
+
+                            </span>
+
+                        </div>
+
+                        <div class="detail-row">
+
+                            <span>
+
+                                Threat Level
+
+                            </span>
+
+                            <span class="danger-text">
+
+                                {{ detected_threat }}
+
+                            </span>
+
+                        </div>
+
+                        <div class="detail-row">
+
+                            <span>
+
+                                Confidence
+
+                            </span>
+
+                            <span class="highlight-text">
+
+                                {{ detected_confidence }}
+
+                            </span>
+
+                        </div>
+
+                        <div class="detail-row">
+
+                            <span>
+
+                                DOB
+
+                            </span>
+
+                            <span class="highlight-text">
+
+                                {{ detected_dob }}
+
+                            </span>
+
+                        </div>
+
+                        <div class="detail-row">
+
+                            <span>
+
+                                Nationality
+
+                            </span>
+
+                            <span class="highlight-text">
+
+                                {{ detected_nationality }}
+
+                            </span>
+
+                        </div>
+
+                        <div class="detail-row">
+
+                            <span>
+
+                                Detection Time
+
+                            </span>
+
+                            <span class="highlight-text">
+
+                                {{ detected_time }}
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- LOGS SECTION -->
+
+                <div class="logs-section">
+
+                    <div class="section-title">
+
+                        Live Detection Logs
+
+                    </div>
+
+                    <div class="log-box">
+
+                        {% for log in logs_data %}
+
+                            <div class="log-item">
+
+                                <span class="log-time">
+
+                                    AI EVENT
+
+                                </span>
+
+                                {{ log }}
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ================================================= -->
+        <!-- BOTTOM GRID -->
+        <!-- ================================================= -->
+
+        <div class="bottom-grid">
+
+            <!-- AI ASSISTANT -->
+
+            <div class="assistant-section">
+
+                <div class="section-title">
+
+                    AI Surveillance Assistant
+
+                </div>
+
+                <div class="assistant-message">
+
+    {% if detected_status == "CRIMINAL DETECTED" %}
+
+        <span class="danger-highlight">
+
+            ⚠ HIGH RISK ALERT
+
+        </span>
+
+        <br><br>
+
+        {{ detected_message }}
+
+    {% elif detected_status == "UNKNOWN PERSON" %}
+
+        <span class="warning-highlight">
+
+            ⚠ SUSPICIOUS UNKNOWN PERSON
+
+        </span>
+
+        <br><br>
+
+        {{ detected_message }}
+
+    {% else %}
+
+        <span class="safe-highlight">
+
+            ✓ SAFE AUTHORIZED PERSON
+
+        </span>
+
+        <br><br>
+
+        {{ detected_message }}
+
+    {% endif %}
+
+</div>
+
+                </div>
+
+            </div>
+
+            <!-- THREAT ANALYSIS -->
+
+            <div class="threat-section">
+
+                <div class="section-title">
+
+                    Threat Analysis
+
+                </div>
+
+                <div class="threat-box">
+
+                    <div class="threat-card">
+
+                        <h3>
+
+                            Current Status
+
+                        </h3>
+
+                        <p class="green-text">
+
+                            AI Surveillance Active
+
+                        </p>
+
+                    </div>
+
+                    <div class="threat-card">
+
+                        <h3>
+
+                            Recognition Engine
+
+                        </h3>
+
+                        <p class="cyan-text">
+
+                            Real-Time Face Matching Enabled
+
+                        </p>
+
+                    </div>
+
+                    <div class="threat-card">
+
+                        <h3>
+
+                            Detection Mode
+
+                        </h3>
+
+                        <p class="green-text">
+
+                            Continuous AI Monitoring
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

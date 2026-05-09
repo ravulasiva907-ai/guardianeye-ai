@@ -1,0 +1,392 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#020617;
+    overflow:hidden;
+}
+
+/* =====================================================
+   CONTAINER
+===================================================== */
+
+.auth-container{
+    display:flex;
+    width:100%;
+    height:100vh;
+}
+
+/* =====================================================
+   LEFT SIDE
+===================================================== */
+
+.auth-left{
+    flex:1;
+    position:relative;
+    background:
+    linear-gradient(
+        rgba(0,0,0,0.7),
+        rgba(0,0,0,0.8)
+    ),
+    url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1600");
+
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:60px;
+}
+
+.overlay{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(2,6,23,0.6);
+}
+
+.left-content{
+    position:relative;
+    z-index:10;
+    color:white;
+    max-width:600px;
+}
+
+.left-content h1{
+    font-size:70px;
+    color:#00e5ff;
+    margin-bottom:25px;
+}
+
+.left-content p{
+    font-size:22px;
+    line-height:1.8;
+    color:#e2e8f0;
+    margin-bottom:40px;
+}
+
+/* =====================================================
+   FEATURES
+===================================================== */
+
+.feature-box{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.feature-item{
+    background:rgba(15,23,42,0.8);
+    border:1px solid rgba(0,229,255,0.3);
+    padding:18px;
+    border-radius:16px;
+    font-size:18px;
+    transition:0.3s;
+}
+
+.feature-item:hover{
+    transform:translateX(10px);
+    background:#00e5ff;
+    color:black;
+}
+
+/* =====================================================
+   RIGHT SIDE
+===================================================== */
+
+.auth-right{
+    width:520px;
+    background:#020b1f;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:40px;
+}
+
+/* =====================================================
+   LOGIN CARD
+===================================================== */
+
+.login-card{
+    width:100%;
+    background:#0f172a;
+    padding:45px;
+    border-radius:30px;
+    border:1px solid #1e293b;
+    box-shadow:0 0 25px rgba(0,229,255,0.15);
+}
+
+.login-card h2{
+    color:#00e5ff;
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+.login-card p{
+    color:#94a3b8;
+    margin-bottom:35px;
+    line-height:1.7;
+}
+
+/* =====================================================
+   INPUTS
+===================================================== */
+
+.input-box{
+    margin-bottom:25px;
+}
+
+.input-box label{
+    display:block;
+    margin-bottom:10px;
+    color:#cbd5e1;
+    font-weight:bold;
+}
+
+.input-box input{
+    width:100%;
+    padding:18px;
+    background:#111827;
+    border:none;
+    border-radius:14px;
+    color:white;
+    font-size:16px;
+    border:1px solid #1e293b;
+}
+
+.input-box input:focus{
+    outline:none;
+    border:1px solid #00e5ff;
+    box-shadow:0 0 10px rgba(0,229,255,0.3);
+}
+
+/* =====================================================
+   BUTTON
+===================================================== */
+
+.login-btn{
+    width:100%;
+    padding:18px;
+    background:#00e5ff;
+    color:black;
+    border:none;
+    border-radius:14px;
+    font-size:17px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+    margin-top:10px;
+}
+
+.login-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 0 20px rgba(0,229,255,0.4);
+}
+
+/* =====================================================
+   BOTTOM TEXT
+===================================================== */
+
+.bottom-text{
+    margin-top:30px;
+    text-align:center;
+    color:#94a3b8;
+}
+
+.bottom-text a{
+    color:#00e5ff;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media(max-width:1200px){
+
+    .auth-left{
+        display:none;
+    }
+
+    .auth-right{
+        width:100%;
+    }
+
+}
+/* =========================================================
+   LOGIN / SIGNUP SCANNING EFFECT
+   ADD THIS AT BOTTOM OF auth.css
+========================================================= */
+
+.auth-left{
+    position: relative;
+    overflow: hidden;
+}
+
+/* =========================================
+   AI SCANNING LINE
+========================================= */
+
+.auth-left::before{
+    content: "";
+
+    position: absolute;
+
+    top: -100%;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 220px;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(0,255,255,0),
+        rgba(0,255,255,0.15),
+        rgba(0,255,255,0.45),
+        rgba(0,255,255,0.15),
+        rgba(0,255,255,0)
+    );
+
+    animation: scanAnimation 4s linear infinite;
+
+    z-index: 1;
+}
+
+/* =========================================
+   GLOW EFFECT
+========================================= */
+
+.auth-left::after{
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: radial-gradient(
+        circle,
+        rgba(0,255,255,0.08),
+        transparent 70%
+    );
+
+    animation: pulseGlow 5s ease infinite;
+
+    z-index: 1;
+}
+
+/* =========================================
+   CONTENT ABOVE EFFECT
+========================================= */
+
+.auth-content{
+    position: relative;
+    z-index: 5;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes scanAnimation{
+
+    0%{
+        top:-30%;
+    }
+
+    100%{
+        top:120%;
+    }
+
+}
+
+@keyframes pulseGlow{
+
+    0%{
+        opacity:0.4;
+        transform:scale(1);
+    }
+
+    50%{
+        opacity:1;
+        transform:scale(1.03);
+    }
+
+    100%{
+        opacity:0.4;
+        transform:scale(1);
+    }
+
+}
+
+/* =========================================
+   CYBER BORDER FLASH
+========================================= */
+
+.auth-box{
+    animation:borderGlow 3s infinite alternate;
+}
+
+@keyframes borderGlow{
+
+    0%{
+        box-shadow:
+        0 0 10px rgba(0,255,255,0.2),
+        0 0 20px rgba(0,255,255,0.1);
+    }
+
+    100%{
+        box-shadow:
+        0 0 25px rgba(0,255,255,0.5),
+        0 0 45px rgba(0,255,255,0.25);
+    }
+
+}
+
+/* =========================================
+   AI TEXT FLICKER
+========================================= */
+
+.logo-title{
+    animation:flicker 2.5s infinite;
+}
+
+@keyframes flicker{
+
+    0%{
+        opacity:1;
+    }
+
+    5%{
+        opacity:0.7;
+    }
+
+    10%{
+        opacity:1;
+    }
+
+    15%{
+        opacity:0.6;
+    }
+
+    20%{
+        opacity:1;
+    }
+
+    100%{
+        opacity:1;
+    }
+
+}

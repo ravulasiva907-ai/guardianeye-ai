@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>GuardianEye AI Logs</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/logs.css') }}">
+
+</head>
+
+<body>
+
+<div class="logs-container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <div>
+
+            <h2 class="logo-text">
+
+                GuardianEye AI
+
+            </h2>
+
+            <ul class="sidebar-menu">
+
+                <a href="/dashboard">
+                    <li>Dashboard</li>
+                </a>
+
+                <a href="/dashboard">
+                    <li>Live Detection</li>
+                </a>
+
+                <a href="/dashboard">
+                    <li>Upload Scan</li>
+                </a>
+
+                <a href="/dashboard">
+                    <li>Criminal Database</li>
+                </a>
+
+                <a href="/dashboard">
+                    <li>Authorized Users</li>
+                </a>
+
+                <a href="/logs">
+                    <li class="active">Detection Logs</li>
+                </a>
+
+                <a href="/dashboard">
+                    <li>Threat Analysis</li>
+                </a>
+
+                <a href="/dashboard">
+                    <li>Settings</li>
+                </a>
+
+            </ul>
+
+        </div>
+
+        <div class="system-box">
+
+            <div class="online-dot"></div>
+
+            <h3>AI SYSTEM ONLINE</h3>
+
+            <p>
+
+                Monitoring Logs Active
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- MAIN -->
+    <div class="main-content">
+
+        <!-- TOP -->
+        <div class="top-bar">
+
+            <div>
+
+                <h1>
+
+                    Detection Logs
+
+                </h1>
+
+                <p>
+
+                    Real-Time Surveillance Activity Records
+
+                </p>
+
+            </div>
+
+            <a href="/dashboard">
+
+                <button class="back-btn">
+
+                    Back Dashboard
+
+                </button>
+
+            </a>
+
+        </div>
+
+        <!-- LOGS -->
+        <div class="logs-panel">
+
+            {% if logs_data %}
+
+                {% for log in logs_data %}
+
+                    <div class="log-card">
+
+                        <div class="log-status">
+
+                            AI EVENT
+
+                        </div>
+
+                        <div class="log-message">
+
+                            {{ log }}
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <div class="empty-box">
+
+                    No Detection Logs Available
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
